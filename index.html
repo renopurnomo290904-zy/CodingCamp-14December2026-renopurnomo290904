@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">✦ Dashboard</div>
+    <div class="nav-actions">
+      <button class="btn-icon" id="themeToggle" title="Toggle theme">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO / GREETING SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="greeting-label" id="greetingLabel">Good Morning</p>
+      <h1 class="greeting-name" id="greetingName">Hello, <span id="userName">Friend</span> 👋</h1>
+      <p class="date-time" id="dateTime">Loading...</p>
+      <button class="btn-outline" id="editNameBtn">✎ Edit Name</button>
+    </div>
+
+    <!-- Name edit modal -->
+    <div class="modal-overlay" id="nameModal">
+      <div class="modal-card">
+        <h3>What's your name?</h3>
+        <input type="text" id="nameInput" class="input-field" placeholder="Enter your name..." maxlength="30" />
+        <div class="modal-actions">
+          <button class="btn-secondary" id="cancelNameBtn">Cancel</button>
+          <button class="btn-primary" id="saveNameBtn">Save</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN GRID -->
+  <main class="main-grid">
+
+    <!-- FOCUS TIMER CARD -->
+    <section class="card card-timer" id="timerCard">
+      <div class="card-header">
+        <h2 class="card-title">⏱ Focus Timer</h2>
+      </div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-controls">
+        <button class="btn-primary" id="startBtn">Start</button>
+        <button class="btn-secondary" id="stopBtn">Stop</button>
+        <button class="btn-ghost" id="resetBtn">Reset</button>
+      </div>
+      <div class="timer-progress-wrap">
+        <div class="timer-progress-bar" id="timerProgressBar"></div>
+      </div>
+    </section>
+
+    <!-- TO-DO LIST CARD -->
+    <section class="card card-todo" id="todoCard">
+      <div class="card-header">
+        <h2 class="card-title">📋 To-Do List</h2>
+        <div class="todo-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="done">Done</button>
+        </div>
+      </div>
+
+      <div class="todo-input-row">
+        <input type="text" id="todoInput" class="input-field" placeholder="Add a new task..." maxlength="80" />
+        <button class="btn-primary" id="addTodoBtn">Add</button>
+      </div>
+
+      <div class="sort-row">
+        <label class="sort-label">Sort:</label>
+        <select id="sortSelect" class="select-field">
+          <option value="default">Default</option>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+          <option value="done">Done last</option>
+        </select>
+      </div>
+
+      <ul class="todo-list" id="todoList"></ul>
+      <p class="todo-empty" id="todoEmpty">No tasks yet. Add one above!</p>
+    </section>
+
+    <!-- QUICK LINKS CARD -->
+    <section class="card card-links" id="linksCard">
+      <div class="card-header">
+        <h2 class="card-title">🔗 Quick Links</h2>
+        <button class="btn-icon" id="addLinkBtn" title="Add link">＋</button>
+      </div>
+      <div class="links-grid" id="linksGrid"></div>
+      <p class="todo-empty" id="linksEmpty">No links yet. Add one!</p>
+    </section>
+
+  </main>
+
+  <!-- ADD LINK MODAL -->
+  <div class="modal-overlay" id="linkModal">
+    <div class="modal-card">
+      <h3 id="linkModalTitle">Add Quick Link</h3>
+      <input type="text" id="linkNameInput" class="input-field" placeholder="Label (e.g. YouTube)" maxlength="30" />
+      <input type="url" id="linkUrlInput" class="input-field" placeholder="URL (e.g. https://youtube.com)" />
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelLinkBtn">Cancel</button>
+        <button class="btn-primary" id="saveLinkBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT TASK MODAL -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-card">
+      <h3>Edit Task</h3>
+      <input type="text" id="editTaskInput" class="input-field" placeholder="Edit task..." maxlength="80" />
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelEditBtn">Cancel</button>
+        <button class="btn-primary" id="saveEditBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Made with ☁️ · Life Dashboard · <span id="footerYear"></span></p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
