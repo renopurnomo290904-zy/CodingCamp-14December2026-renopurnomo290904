@@ -68,7 +68,7 @@ CodingCamp-14December2026-renopurnomo290904/
 ## 🌍 Live Demo
 
 > Published via GitHub Pages:  
-> `https://renopurnomo290904.github.io/CodingCamp-14December2026-renopurnomo290904`
+> `https://renopurnomo290904-zy.github.io/CodingCamp-14December2026-renopurnomo290904/`
 
 ---
 
